@@ -4,5 +4,11 @@
   "create.compactmoto.goggles.rpm": "RPM",
   "create.compactmoto.goggles.stress": "Stress Output",
   "create.compactmoto.goggles.su": "su",
-  "create.compactmoto.goggles.fuel": "Fuel"
+  "create.compactmoto.goggles.fuel": "Fuel",
+
+  "itemGroup.compactmoto": "Compact Moto",
+
+  "block.compactmoto.compact_wheel_small": "Compact Wheel (Small)",
+  "block.compactmoto.compact_wheel_medium": "Compact Wheel (Medium)",
+  "block.compactmoto.compact_wheel_large": "Compact Wheel (Large)"
 }

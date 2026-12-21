@@ -1,10 +1,11 @@
 package net.eeebsiekat.compactmoto;
 
-import com.simibubi.create.AllPartialModels;
-import com.simibubi.create.content.kinetics.base.OrientedRotatingVisual;
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
+import dev.ryanhcode.sable.platform.SableEventPlatform;
 import net.eeebsiekat.compactmoto.client.CompactEngineRenderer;
 import net.eeebsiekat.compactmoto.client.CompactEngineVisual;
+import net.eeebsiekat.compactmoto.client.CompactWheelRenderer;
+import net.eeebsiekat.compactmoto.client.CompactWheelVisual;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -50,11 +51,55 @@ public class CompactMoto {
                     .of(CompactEngineBlockEntity::new, COMPACT_ENGINE.get())
                     .build(null));
 
+    // --- Compact Wheels: one shared block entity type for all three sizes ---
+
+    public static final DeferredBlock<CompactWheelBlock> COMPACT_WHEEL_SMALL =
+            BLOCKS.register("compact_wheel_small", () -> new CompactWheelBlock(
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.METAL)
+                            .noOcclusion()
+                            .strength(1.5f, 3.0f),
+                    WheelSize.SMALL));
+
+    public static final DeferredBlock<CompactWheelBlock> COMPACT_WHEEL_MEDIUM =
+            BLOCKS.register("compact_wheel_medium", () -> new CompactWheelBlock(
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.METAL)
+                            .noOcclusion()
+                            .strength(1.5f, 3.0f),
+                    WheelSize.MEDIUM));
+
+    public static final DeferredBlock<CompactWheelBlock> COMPACT_WHEEL_LARGE =
+            BLOCKS.register("compact_wheel_large", () -> new CompactWheelBlock(
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.METAL)
+                            .noOcclusion()
+                            .strength(1.5f, 3.0f),
+                    WheelSize.LARGE));
+
+    public static final DeferredItem<BlockItem> COMPACT_WHEEL_SMALL_ITEM =
+            ITEMS.registerSimpleBlockItem(COMPACT_WHEEL_SMALL);
+    public static final DeferredItem<BlockItem> COMPACT_WHEEL_MEDIUM_ITEM =
+            ITEMS.registerSimpleBlockItem(COMPACT_WHEEL_MEDIUM);
+    public static final DeferredItem<BlockItem> COMPACT_WHEEL_LARGE_ITEM =
+            ITEMS.registerSimpleBlockItem(COMPACT_WHEEL_LARGE);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompactWheelBlockEntity>> COMPACT_WHEEL_BE =
+            BLOCK_ENTITIES.register("compact_wheel", () -> BlockEntityType.Builder
+                    .of(CompactWheelBlockEntity::new,
+                            COMPACT_WHEEL_SMALL.get(), COMPACT_WHEEL_MEDIUM.get(), COMPACT_WHEEL_LARGE.get())
+                    .build(null));
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB =
             TABS.register("compactmoto", () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.compactmoto"))
                     .icon(() -> new ItemStack(COMPACT_ENGINE_ITEM.get()))
-                    .displayItems((parameters, output) -> output.accept(COMPACT_ENGINE_ITEM.get()))
+                    .displayItems((parameters, output) -> {
+                        output.accept(COMPACT_ENGINE_ITEM.get());
+                        output.accept(COMPACT_WHEEL_SMALL_ITEM.get());
+                        output.accept(COMPACT_WHEEL_MEDIUM_ITEM.get());
+                        output.accept(COMPACT_WHEEL_LARGE_ITEM.get());
+                    })
                     .build());
 
     public CompactMoto(IEventBus modEventBus) {
@@ -62,6 +107,10 @@ public class CompactMoto {
         ITEMS.register(modEventBus);
         BLOCK_ENTITIES.register(modEventBus);
         TABS.register(modEventBus);
+
+        // Flush the compact wheels' batched physics forces once per Sable physics tick
+        SableEventPlatform.INSTANCE.onPhysicsTick(
+                (physicsSystem, timeStep) -> CompactWheelBlockEntity.applyAllBatchedForces());
 
         if (FMLEnvironment.dist.isClient())
             modEventBus.addListener(this::onClientSetup);
@@ -73,6 +122,11 @@ public class CompactMoto {
                     .factory(CompactEngineVisual::new)
                     .apply();
             BlockEntityRenderers.register(COMPACT_ENGINE_BE.get(), CompactEngineRenderer::new);
+
+            SimpleBlockEntityVisualizer.builder(COMPACT_WHEEL_BE.get())
+                    .factory(CompactWheelVisual::new)
+                    .apply();
+            BlockEntityRenderers.register(COMPACT_WHEEL_BE.get(), CompactWheelRenderer::new);
         });
     }
 }
