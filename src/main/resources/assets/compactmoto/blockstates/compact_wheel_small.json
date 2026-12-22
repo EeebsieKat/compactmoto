@@ -1,7 +1,16 @@
 {
   "variants": {
-    "axis=x": { "model": "compactmoto:block/compact_wheel_small_x" },
-    "axis=y": { "model": "compactmoto:block/compact_wheel_small_y" },
-    "axis=z": { "model": "compactmoto:block/compact_wheel_small_z" }
+    "axis=y": {
+      "model": "compactmoto:block/compact_wheel_small"
+    },
+    "axis=z": {
+      "model": "compactmoto:block/compact_wheel_small",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "compactmoto:block/compact_wheel_small",
+      "x": 90,
+      "y": 90
+    }
   }
 }

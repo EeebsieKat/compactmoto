@@ -125,6 +125,7 @@ public class CompactMoto {
 
             SimpleBlockEntityVisualizer.builder(COMPACT_WHEEL_BE.get())
                     .factory(CompactWheelVisual::new)
+                    .neverSkipVanillaRender()
                     .apply();
             BlockEntityRenderers.register(COMPACT_WHEEL_BE.get(), CompactWheelRenderer::new);
         });

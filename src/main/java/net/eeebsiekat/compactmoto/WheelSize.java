@@ -1,9 +1,9 @@
 package net.eeebsiekat.compactmoto;
 
 public enum WheelSize {
-    SMALL(6f / 16f),
-    MEDIUM(8f / 16f),
-    LARGE(12f / 16f);
+    SMALL(2f / 16f),
+    MEDIUM(4f / 16f),
+    LARGE(9f / 16f);
 
     private final float radius;
 

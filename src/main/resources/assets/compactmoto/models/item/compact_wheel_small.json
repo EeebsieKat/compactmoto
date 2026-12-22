@@ -1,0 +1,17 @@
+{
+  "parent": "compactmoto:block/compact_wheel_small",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    }
+  }
+}

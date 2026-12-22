@@ -45,8 +45,9 @@ public class CompactWheelBlockEntity extends KineticBlockEntity implements Block
     private static final double MAX_EXTENSION = 0.65;
     /** Extra reach beyond the tire edge to still register contact. */
     private static final double CONTACT_RANGE = 0.25;
-    /** Lateral (side-slip) grip coefficient — Offroad uses 0.6. */
-    private static final double LATERAL_GRIP = 0.6;
+    private static final double SIDE_GRIP = 0.35;
+    /** Rolling resistance when the wheel has no power. */
+    private static final double IDLE_DRAG = 0.3;
     /** Drive force coefficient — Offroad uses 1.75. */
     private static final double DRIVE_FORCE = 1.75;
     /** Maximum steering angle: ±30° (pi/4 * 2/3), like Offroad. */
@@ -136,18 +137,22 @@ public class CompactWheelBlockEntity extends KineticBlockEntity implements Block
         if (level.isClientSide)
             return clientSteeringSignal;
 
-        // The two axle-side neighbours (left/right of the wheel)
-        Direction a = Direction.fromAxisAndDirection(axis, Direction.AxisDirection.POSITIVE);
-        Direction b = a.getOpposite();
-        int signalA = level.getSignal(worldPosition.relative(a), b);
-        int signalB = level.getSignal(worldPosition.relative(b), a);
-        int signal = signalA - signalB;
+        // Either the axle sides or front/back can steer
+        var other = axis == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
+        int signal = Mth.clamp(signalDifference(axis) + signalDifference(other), -15, 15);
 
         if (signal != lastServerSteeringSignal) {
             lastServerSteeringSignal = signal;
             sendData(); // keep the client's steering chase in sync
         }
         return signal;
+    }
+
+    private int signalDifference(Direction.Axis along) {
+        var positive = Direction.fromAxisAndDirection(along, Direction.AxisDirection.POSITIVE);
+        var negative = positive.getOpposite();
+        return level.getSignal(worldPosition.relative(positive), positive)
+                - level.getSignal(worldPosition.relative(negative), negative);
     }
 
     // ------------------------------------------------------------------ physics
@@ -199,7 +204,7 @@ public class CompactWheelBlockEntity extends KineticBlockEntity implements Block
             var surfaceBraking = Math.min(touchingFriction, 1);
             var rolling = 0.075 + brakeStrength * 0.3;
             var traction = getSpeed() == 0 ? 1 : (rolling + 0.225) / rolling;
-            var brakingFrictionStrength = rolling * traction * surfaceBraking;
+            var brakingFrictionStrength = (getSpeed() == 0 ? IDLE_DRAG + brakeStrength : rolling * traction) * surfaceBraking;
 
             // Steered forward/side axes: rotate around local up by the steering yaw
             var sideD = new Vector3d(side).rotateY(chasingYaw);
@@ -216,7 +221,8 @@ public class CompactWheelBlockEntity extends KineticBlockEntity implements Block
             }
 
             // --- lateral grip: kill side-slip ---
-            queuedForce.fma(localVelocity.dot(sideD) * -LATERAL_GRIP * touchingFriction * strengthMul * timeStep, sideD);
+            var sideMass = 1 / subLevel.getMassTracker().getInverseNormalMass(queuedForcePos, sideD);
+            queuedForce.fma(-localVelocity.dot(sideD) * sideMass * SIDE_GRIP * Math.min(touchingFriction, 1), sideD);
         }
 
         forceTotal.applyImpulseAtPoint(subLevel, queuedForcePos, queuedForce);

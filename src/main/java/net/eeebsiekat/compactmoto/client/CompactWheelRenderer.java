@@ -38,11 +38,10 @@ public class CompactWheelRenderer extends KineticBlockEntityRenderer<CompactWhee
 
         // The blockstate model is already oriented along the wheel's axis
         SuperByteBuffer wheel = CachedBuffers.block(state);
-        // Spin around the wheel's own axle, then turn the spun wheel with the steering yaw
-        // (both transforms take radians)
-        kineticRotationTransform(wheel, be, state.getValue(CompactWheelBlock.AXIS), spin, light);
+        // Transforms apply to the model in reverse order: spin first, then steer
         if (yaw != 0)
             wheel.rotateCentered(yaw, Axis.Y);
+        kineticRotationTransform(wheel, be, state.getValue(CompactWheelBlock.AXIS), spin, light);
         wheel.renderInto(ms, buffer.getBuffer(RenderType.solid()));
     }
 

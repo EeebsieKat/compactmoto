@@ -14,6 +14,7 @@ import dev.engine_room.flywheel.lib.model.Models;
 import dev.engine_room.flywheel.lib.visual.SimpleTickableVisual;
 import net.eeebsiekat.compactmoto.CompactWheelBlock;
 import net.eeebsiekat.compactmoto.CompactWheelBlockEntity;
+import net.minecraft.core.Direction;
 
 /**
  * Flywheel visual for the compact wheel: a spinning Create shaft as the wheel's hub.
@@ -31,6 +32,10 @@ public class CompactWheelVisual extends KineticBlockEntityVisual<CompactWheelBlo
         shaft = instancerProvider()
                 .instancer(AllInstanceTypes.ROTATING, Models.partial(AllPartialModels.SHAFT))
                 .createInstance();
+        shaft.rotateToFace(Direction.UP, blockState.getValue(CompactWheelBlock.AXIS))
+                .setup(blockEntity, blockState.getValue(CompactWheelBlock.AXIS), blockEntity.getSpeed())
+                .setPosition(getVisualPosition())
+                .setChanged();
         shaft.setup(blockEntity, blockState.getValue(CompactWheelBlock.AXIS), blockEntity.getSpeed())
                 .setPosition(getVisualPosition())
                 .setChanged();

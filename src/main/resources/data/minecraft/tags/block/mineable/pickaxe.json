@@ -1,0 +1,8 @@
+{
+  "values": [
+    "compactmoto:compact_engine",
+    "compactmoto:compact_wheel_small",
+    "compactmoto:compact_wheel_medium",
+    "compactmoto:compact_wheel_large"
+  ]
+}

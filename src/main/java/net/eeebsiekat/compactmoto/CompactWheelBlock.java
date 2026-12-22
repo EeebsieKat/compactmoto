@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.EnumMap;
@@ -57,6 +58,12 @@ public class CompactWheelBlock extends RotatedPillarKineticBlock implements IBE<
     protected RenderShape getRenderShape(BlockState state) {
         // The wheel model is rendered (and animated) by the block entity renderer
         return RenderShape.ENTITYBLOCK_ANIMATED;
+    }
+
+    /** Lets links and levers attach, without changing what the wheel collides with. */
+    @Override
+    protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
+        return Shapes.block();
     }
 
     @Override
