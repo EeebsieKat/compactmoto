@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:brass_ingot"
+    },
+    "L": {
+      "item": "create:redstone_link"
+    }
+  },
+  "pattern": [
+    "B",
+    "L"
+  ],
+  "result": {
+    "count": 1,
+    "id": "compactmoto:brass_redstone_link"
+  }
+}

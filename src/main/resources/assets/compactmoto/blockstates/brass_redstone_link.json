@@ -1,0 +1,104 @@
+{
+  "variants": {
+    "powered=false,receiver=false,facing=up": {
+      "model": "compactmoto:block/brass_redstone_link_transmitter"
+    },
+    "powered=false,receiver=false,facing=down": {
+      "model": "compactmoto:block/brass_redstone_link_transmitter",
+      "x": 180
+    },
+    "powered=false,receiver=false,facing=north": {
+      "model": "compactmoto:block/brass_redstone_link_transmitter",
+      "x": 270
+    },
+    "powered=false,receiver=false,facing=south": {
+      "model": "compactmoto:block/brass_redstone_link_transmitter",
+      "x": 90
+    },
+    "powered=false,receiver=false,facing=east": {
+      "model": "compactmoto:block/brass_redstone_link_transmitter",
+      "x": 90,
+      "y": 90
+    },
+    "powered=false,receiver=false,facing=west": {
+      "model": "compactmoto:block/brass_redstone_link_transmitter",
+      "x": 90,
+      "y": 270
+    },
+    "powered=true,receiver=false,facing=up": {
+      "model": "compactmoto:block/brass_redstone_link_transmitter_powered"
+    },
+    "powered=true,receiver=false,facing=down": {
+      "model": "compactmoto:block/brass_redstone_link_transmitter_powered",
+      "x": 180
+    },
+    "powered=true,receiver=false,facing=north": {
+      "model": "compactmoto:block/brass_redstone_link_transmitter_powered",
+      "x": 270
+    },
+    "powered=true,receiver=false,facing=south": {
+      "model": "compactmoto:block/brass_redstone_link_transmitter_powered",
+      "x": 90
+    },
+    "powered=true,receiver=false,facing=east": {
+      "model": "compactmoto:block/brass_redstone_link_transmitter_powered",
+      "x": 90,
+      "y": 90
+    },
+    "powered=true,receiver=false,facing=west": {
+      "model": "compactmoto:block/brass_redstone_link_transmitter_powered",
+      "x": 90,
+      "y": 270
+    },
+    "powered=false,receiver=true,facing=up": {
+      "model": "compactmoto:block/brass_redstone_link_receiver"
+    },
+    "powered=false,receiver=true,facing=down": {
+      "model": "compactmoto:block/brass_redstone_link_receiver",
+      "x": 180
+    },
+    "powered=false,receiver=true,facing=north": {
+      "model": "compactmoto:block/brass_redstone_link_receiver",
+      "x": 270
+    },
+    "powered=false,receiver=true,facing=south": {
+      "model": "compactmoto:block/brass_redstone_link_receiver",
+      "x": 90
+    },
+    "powered=false,receiver=true,facing=east": {
+      "model": "compactmoto:block/brass_redstone_link_receiver",
+      "x": 90,
+      "y": 90
+    },
+    "powered=false,receiver=true,facing=west": {
+      "model": "compactmoto:block/brass_redstone_link_receiver",
+      "x": 90,
+      "y": 270
+    },
+    "powered=true,receiver=true,facing=up": {
+      "model": "compactmoto:block/brass_redstone_link_receiver_powered"
+    },
+    "powered=true,receiver=true,facing=down": {
+      "model": "compactmoto:block/brass_redstone_link_receiver_powered",
+      "x": 180
+    },
+    "powered=true,receiver=true,facing=north": {
+      "model": "compactmoto:block/brass_redstone_link_receiver_powered",
+      "x": 270
+    },
+    "powered=true,receiver=true,facing=south": {
+      "model": "compactmoto:block/brass_redstone_link_receiver_powered",
+      "x": 90
+    },
+    "powered=true,receiver=true,facing=east": {
+      "model": "compactmoto:block/brass_redstone_link_receiver_powered",
+      "x": 90,
+      "y": 90
+    },
+    "powered=true,receiver=true,facing=west": {
+      "model": "compactmoto:block/brass_redstone_link_receiver_powered",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

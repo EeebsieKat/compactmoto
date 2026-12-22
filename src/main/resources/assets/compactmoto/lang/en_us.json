@@ -10,5 +10,8 @@
 
   "block.compactmoto.compact_wheel_small": "Compact Wheel (Small)",
   "block.compactmoto.compact_wheel_medium": "Compact Wheel (Medium)",
-  "block.compactmoto.compact_wheel_large": "Compact Wheel (Large)"
+  "block.compactmoto.compact_wheel_large": "Compact Wheel (Large)",
+
+  "block.compactmoto.brass_redstone_link": "Brass Redstone Link",
+  "create.compactmoto.brass_link.output_strength": "Output Strength"
 }

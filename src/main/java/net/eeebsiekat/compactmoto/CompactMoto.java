@@ -1,5 +1,6 @@
 package net.eeebsiekat.compactmoto;
 
+import com.simibubi.create.foundation.blockEntity.renderer.SmartBlockEntityRenderer;
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 import dev.ryanhcode.sable.platform.SableEventPlatform;
 import net.eeebsiekat.compactmoto.client.CompactEngineRenderer;
@@ -90,6 +91,23 @@ public class CompactMoto {
                             COMPACT_WHEEL_SMALL.get(), COMPACT_WHEEL_MEDIUM.get(), COMPACT_WHEEL_LARGE.get())
                     .build(null));
 
+    // --- Brass Redstone Link: like Create's link, but the output strength is configurable ---
+
+    public static final DeferredBlock<BrassRedstoneLinkBlock> BRASS_REDSTONE_LINK =
+            BLOCKS.register("brass_redstone_link", () -> new BrassRedstoneLinkBlock(
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.COLOR_ORANGE)
+                            .noOcclusion()
+                            .strength(3.0f, 3.0f)));
+
+    public static final DeferredItem<BlockItem> BRASS_REDSTONE_LINK_ITEM =
+            ITEMS.registerSimpleBlockItem(BRASS_REDSTONE_LINK);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BrassRedstoneLinkBlockEntity>> BRASS_REDSTONE_LINK_BE =
+            BLOCK_ENTITIES.register("brass_redstone_link", () -> BlockEntityType.Builder
+                    .of(BrassRedstoneLinkBlockEntity::new, BRASS_REDSTONE_LINK.get())
+                    .build(null));
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB =
             TABS.register("compactmoto", () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.compactmoto"))
@@ -99,6 +117,7 @@ public class CompactMoto {
                         output.accept(COMPACT_WHEEL_SMALL_ITEM.get());
                         output.accept(COMPACT_WHEEL_MEDIUM_ITEM.get());
                         output.accept(COMPACT_WHEEL_LARGE_ITEM.get());
+                        output.accept(BRASS_REDSTONE_LINK_ITEM.get());
                     })
                     .build());
 
@@ -128,6 +147,9 @@ public class CompactMoto {
                     .neverSkipVanillaRender()
                     .apply();
             BlockEntityRenderers.register(COMPACT_WHEEL_BE.get(), CompactWheelRenderer::new);
+
+            // Renders the frequency slot items; scroll value handled by Create's global handlers
+            BlockEntityRenderers.register(BRASS_REDSTONE_LINK_BE.get(), SmartBlockEntityRenderer::new);
         });
     }
 }
