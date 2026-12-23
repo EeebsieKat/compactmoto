@@ -5,48 +5,48 @@
     },
     "axis=x,part=none": {
       "model": "compactmoto:block/compact_chain_drive_none",
-      "x": 90
+      "x": 90,
+      "y": 90
     },
     "axis=z,part=none": {
       "model": "compactmoto:block/compact_chain_drive_none",
-      "x": 90,
-      "y": 90
+      "x": 90
     },
     "axis=y,part=start": {
       "model": "compactmoto:block/compact_chain_drive_start"
     },
     "axis=x,part=start": {
       "model": "compactmoto:block/compact_chain_drive_start",
-      "x": 90
+      "x": 90,
+      "y": 90
     },
     "axis=z,part=start": {
       "model": "compactmoto:block/compact_chain_drive_start",
-      "x": 90,
-      "y": 90
+      "x": 90
     },
     "axis=y,part=middle": {
       "model": "compactmoto:block/compact_chain_drive_middle"
     },
     "axis=x,part=middle": {
       "model": "compactmoto:block/compact_chain_drive_middle",
-      "x": 90
+      "x": 90,
+      "y": 90
     },
     "axis=z,part=middle": {
       "model": "compactmoto:block/compact_chain_drive_middle",
-      "x": 90,
-      "y": 90
+      "x": 90
     },
     "axis=y,part=end": {
       "model": "compactmoto:block/compact_chain_drive_end"
     },
     "axis=x,part=end": {
       "model": "compactmoto:block/compact_chain_drive_end",
-      "x": 90
+      "x": 90,
+      "y": 90
     },
     "axis=z,part=end": {
       "model": "compactmoto:block/compact_chain_drive_end",
-      "x": 90,
-      "y": 90
+      "x": 90
     }
   }
 }

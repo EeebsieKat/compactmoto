@@ -278,43 +278,46 @@ def brass_link_assets():
 
 
 def chain_pixel(x, y):
-    """Bright steel link bars on a dark case; reads as a running chain on the slim rail."""
-    n = random.randint(-5, 5)
-    if (y % 4) < 2:                       # link plates run along the chain (Y in the model)
-        v = 170 + n
-        return (v, v - 8, v - 20)
-    v = 66 + n
-    return (v, v - 2, v + 4)
+    """Small black bike chain: near-black link plates with a lighter pin/roller
+    row every 4 pixels, so the strip reads as a running chain."""
+    n = random.randint(-4, 4)
+    if (y % 4) == 1:                      # pin/roller row along the chain
+        v = 66 + n
+        return (v, v + 2, v + 6)
+    v = 34 + n                            # dark link plates
+    return (v, v + 1, v + 3)
 
 
 def chain_case(x, y):
-    """Dark end-cap plate with a brass rim."""
-    n = random.randint(-5, 5)
+    """Near-black end plate with a slightly lighter rim (master link)."""
+    n = random.randint(-4, 4)
     if x in (0, 15) or y in (0, 15):
-        v = 140 + n
-        return (v, v - 32, v - 84)
-    v = 86 + n
-    return (v, v - 4, v + 3)
+        v = 54 + n
+        return (v, v + 1, v + 5)
+    v = 30 + n
+    return (v, v, v + 2)
 
 
 def chain_drive_elements(part):
-    """Chain rail along Y. Caps sit on the ends that are NOT connected:
-    start = open toward -Y (chain continues down), cap on top;
-    end   = open toward +Y, cap on the bottom; none = capped both ends."""
+    """A flat, bare chain strip running along Y — no case, no tube.
+    6px wide, 2px thick (a lying-flat bike chain). End plates are slightly
+    wider "master links" on the ends that are NOT connected:
+    start = open toward -Y (run continues downward), plate on top;
+    end = open toward +Y, plate on the bottom; none = plates on both ends."""
     def rail(y1, y2):
-        return box(6.5, y1, 6.5, 9.5, y2, 9.5, "#chain")
+        return box(4.5, y1, 7, 11.5, y2, 9, "#chain")
 
-    def cap(bottom):
-        y1, y2 = (0, 3) if bottom else (13, 16)
-        return box(5.5, y1, 5.5, 10.5, y2, 10.5, "#case")
+    def plate(top):
+        y1, y2 = (14, 16) if top else (0, 2)
+        return box(4, y1, 7, 12, y2, 9, "#plate")
 
     if part == "middle":
         return [rail(0, 16)]
     if part == "start":
-        return [rail(0, 16), cap(False)]
+        return [rail(0, 16), plate(True)]
     if part == "end":
-        return [rail(0, 16), cap(True)]
-    return [rail(3, 13), cap(True), cap(False)]   # none: standalone unit
+        return [rail(0, 16), plate(False)]
+    return [rail(2, 14), plate(True), plate(False)]   # none: standalone unit
 
 
 def chain_drive_assets():
@@ -322,7 +325,8 @@ def chain_drive_assets():
     write_png(ASSETS / "textures/block/chain_link.png", chain_pixel)
     write_png(ASSETS / "textures/block/chain_cap.png", chain_case)
 
-    rots = {"y": {}, "x": {"x": 90}, "z": {"x": 90, "y": 90}}
+    # Vanilla/Create pillar convention: axis=x -> x90+y90, axis=z -> x90
+    rots = {"y": {}, "x": {"x": 90, "y": 90}, "z": {"x": 90}}
     variants = {}
     for part in ("none", "start", "middle", "end"):
         model_name = f"{name}_{part}"
@@ -330,8 +334,8 @@ def chain_drive_assets():
             "parent": "block/block",
             "ambientocclusion": False,
             "textures": {"chain": "compactmoto:block/chain_link",
-                         "case": "compactmoto:block/chain_cap",
-                         "particle": "compactmoto:block/chain_cap"},
+                         "plate": "compactmoto:block/chain_cap",
+                         "particle": "compactmoto:block/chain_link"},
             "elements": chain_drive_elements(part)})
         for axis, r in rots.items():
             # Property order matches createBlockStateDefinition:
@@ -340,7 +344,7 @@ def chain_drive_assets():
     write_json(ASSETS / f"blockstates/{name}.json", {"variants": variants})
     write_json(ASSETS / f"models/item/{name}.json", {
         "parent": f"compactmoto:block/{name}_none",
-        "display": {"gui": {"rotation": [30, 225, 0], "scale": [0.85, 0.85, 0.85]}}})
+        "display": {"gui": {"rotation": [30, 225, 0], "scale": [1.0, 1.0, 1.0]}}})
 
     write_json(RES / f"data/compactmoto/recipe/{name}.json", {
         "type": "minecraft:crafting_shaped",

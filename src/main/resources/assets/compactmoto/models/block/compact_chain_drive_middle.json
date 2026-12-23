@@ -3,28 +3,28 @@
   "ambientocclusion": false,
   "textures": {
     "chain": "compactmoto:block/chain_link",
-    "case": "compactmoto:block/chain_cap",
-    "particle": "compactmoto:block/chain_cap"
+    "plate": "compactmoto:block/chain_cap",
+    "particle": "compactmoto:block/chain_link"
   },
   "elements": [
     {
       "from": [
-        6.5,
+        4.5,
         0,
-        6.5
+        7
       ],
       "to": [
-        9.5,
+        11.5,
         16,
-        9.5
+        9
       ],
       "faces": {
         "up": {
           "uv": [
             0,
             0,
-            3.0,
-            3.0
+            7.0,
+            2
           ],
           "texture": "#chain"
         },
@@ -32,8 +32,8 @@
           "uv": [
             0,
             0,
-            3.0,
-            3.0
+            7.0,
+            2
           ],
           "texture": "#chain"
         },
@@ -41,7 +41,7 @@
           "uv": [
             0,
             0,
-            3.0,
+            7.0,
             16
           ],
           "texture": "#chain"
@@ -50,7 +50,7 @@
           "uv": [
             0,
             0,
-            3.0,
+            7.0,
             16
           ],
           "texture": "#chain"
@@ -59,7 +59,7 @@
           "uv": [
             0,
             0,
-            3.0,
+            2,
             16
           ],
           "texture": "#chain"
@@ -68,7 +68,7 @@
           "uv": [
             0,
             0,
-            3.0,
+            2,
             16
           ],
           "texture": "#chain"
