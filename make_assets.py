@@ -224,6 +224,9 @@ def brass_link_assets():
             write_png(path, pixel)
 
     # Eight models in a brass_link/ subfolder, mirroring Create's redstone_link/ one.
+    # Like the placeholder textures above, the generated models are only written
+    # when the file does not exist yet — hand-made Blockbench replacements are
+    # never overwritten.
     for vertical in (False, True):
         for mode, receiver in (("transmitter", False), ("receiver", True)):
             for powered in (False, True):
@@ -237,7 +240,9 @@ def brass_link_assets():
                 }
                 if not vertical:
                     data["display"] = _LINK_DISPLAY
-                write_json(ASSETS / f"models/block/brass_link/{model}.json", data)
+                model_path = ASSETS / f"models/block/brass_link/{model}.json"
+                if not model_path.exists():
+                    write_json(model_path, data)
 
     # Blockstate rotations copied from Create's redstone link blockstate, but
     # keyed in OUR property order: powered, receiver, facing (the order the
@@ -278,73 +283,156 @@ def brass_link_assets():
 
 
 def chain_pixel(x, y):
-    """Small black bike chain: near-black link plates with a lighter pin/roller
-    row every 4 pixels, so the strip reads as a running chain."""
-    n = random.randint(-4, 4)
-    if (y % 4) == 1:                      # pin/roller row along the chain
-        v = 66 + n
-        return (v, v + 2, v + 6)
-    v = 34 + n                            # dark link plates
-    return (v, v + 1, v + 3)
+    """Roller-chain steel. A 4px link tile repeated on both axes: a dark link
+    boundary (the joint/pin row) framing a shaded brushed-steel body. Vanilla
+    auto-UV maps every face by world position, so the tile phase lines up with
+    the 4px link joints and chains tile seamlessly across blocks."""
+    n = random.randint(-6, 6)
+    if x % 4 == 0 or y % 4 == 0:               # link boundary / pin row
+        v = 76 + n
+        return (v, v, v + 4)
+    v = (116 if y % 4 == 1 else 106 if y % 4 == 2 else 90) + n
+    return (v, v + 2, v + 7)
 
 
-def chain_case(x, y):
-    """Near-black end plate with a slightly lighter rim (master link)."""
-    n = random.randint(-4, 4)
-    if x in (0, 15) or y in (0, 15):
-        v = 54 + n
-        return (v, v + 1, v + 5)
-    v = 30 + n
-    return (v, v, v + 2)
+def chain_cap(x, y):
+    """Master-link end plate: dark steel that echoes the link grid faintly."""
+    n = random.randint(-5, 5)
+    v = 64 + n + (6 if x % 4 == 0 else 0)
+    return (v, v + 1, v + 4)
 
 
-def chain_drive_elements(part):
-    """A flat, bare chain strip running along Y — no case, no tube.
-    6px wide, 2px thick (a lying-flat bike chain). End plates are slightly
-    wider "master links" on the ends that are NOT connected:
-    start = open toward -Y (run continues downward), plate on top;
-    end = open toward +Y, plate on the bottom; none = plates on both ends."""
-    def rail(y1, y2):
-        return box(4.5, y1, 7, 11.5, y2, 9, "#chain")
+def _chain_box(frm, to, texture):
+    """A cuboid with every face textured and UVs left to vanilla's position
+    based auto-mapping, which keeps the 4px link pattern in phase everywhere."""
+    return {"from": frm, "to": to,
+            "faces": {f: {"texture": texture}
+                      for f in ("up", "down", "north", "south", "east", "west")}}
 
-    def plate(top):
-        y1, y2 = (14, 16) if top else (0, 2)
-        return box(4, y1, 7, 12, y2, 9, "#plate")
+
+_PITCH = 4  # link pitch, px
+
+
+def _chain_base_elements(part):
+    """Roller chain in the base frame: the run goes along +Y, the axle
+    (rotation axis) along X — so the flat plate faces are what you see when
+    looking along the axle, exactly like a real chain loop — and the chain is
+    4.5px thick, 6px wide. Links alternate wide OUTER plates and narrower INNER
+    plates; a roller with a protruding pin sits at every joint. end caps are
+    slightly oversized "master link" plates on the ends that are NOT
+    connected: start = open toward -Y (run continues downward), cap on top;
+    end = open toward +Y, cap on the bottom; none = caps on both ends."""
+    elements = []
+
+    def link(y1, y2, outer):
+        # pair of side plates, thin along the axle (X); inner links are
+        # slightly inset so the two rows interleave like a real chain
+        xs = ((5.75, 7.25), (8.75, 10.25)) if outer else ((6.0, 7.5), (8.5, 10.0))
+        w1, w2 = (5.0, 11.0) if outer else (5.5, 10.5)
+        for a, b in xs:
+            elements.append(_chain_box([a, y1, w1], [b, y2, w2], "#chain"))
+
+    def roller(y):
+        # roller between the plate rows + pin heads poking past the outer
+        # plates, centred on a joint; clipped so nothing leaves the block
+        y1, y2 = max(y - 1, 0), min(y + 1, 16)
+        p1, p2 = max(y - 0.5, 0), min(y + 0.5, 16)
+        if y2 - y1 >= 0.5:
+            elements.append(_chain_box([7.0, y1, 6.5], [9.0, y2, 9.5], "#chain"))
+        if p2 - p1 >= 0.5:
+            elements.append(_chain_box([5.5, p1, 7.0], [10.5, p2, 9.0], "#chain"))
+
+    def cap(top):
+        # inset 0.25px so no face is coplanar with the link plates
+        y1, y2 = (13.75, 15.75) if top else (0.25, 2.25)
+        elements.append(_chain_box([5.5, y1, 4.75], [10.5, y2, 11.25], "#plate"))
 
     if part == "middle":
-        return [rail(0, 16)]
-    if part == "start":
-        return [rail(0, 16), plate(True)]
-    if part == "end":
-        return [rail(0, 16), plate(False)]
-    return [rail(2, 14), plate(True), plate(False)]   # none: standalone unit
+        for i in range(16 // _PITCH):
+            link(i * _PITCH, (i + 1) * _PITCH, outer=(i % 2 == 0))
+        for i in range(16 // _PITCH + 1):          # joints, incl. the block seams
+            roller(i * _PITCH)
+    elif part == "start":
+        for i in range(16 // _PITCH):
+            link(i * _PITCH, (i + 1) * _PITCH, outer=(i % 2 == 0))
+        for i in range(16 // _PITCH):              # no joint under the cap
+            roller(i * _PITCH)
+        cap(True)
+    elif part == "end":
+        for i in range(16 // _PITCH):
+            link(i * _PITCH, (i + 1) * _PITCH, outer=(i % 2 == 0))
+        for i in range(1, 16 // _PITCH + 1):
+            roller(i * _PITCH)
+        cap(False)
+    else:                                          # none: standalone unit
+        link(2, 6, outer=True)
+        link(6, 10, outer=False)
+        link(10, 14, outer=True)
+        roller(6)
+        roller(10)
+        cap(False)
+        cap(True)
+    return elements
+
+
+def _bake_chain(elements, axis, connection):
+    """Re-express base-frame elements (x = axle/thickness, y = run, z = width)
+    in world coordinates for this (axis, connection) pair. The chain is
+    symmetric across its own centre in x and z, and part start/end already
+    encode the run direction, so a plain axis permutation is enough — no
+    blockstate rotation needed at all."""
+    third = next(c for c in "xyz" if c not in (axis, connection))
+    slot = {axis: 0, connection: 1, third: 2}      # world axis -> base index
+
+    def conv(pt):
+        return [pt[slot[c]] for c in "xyz"]
+
+    baked = []
+    for el in elements:
+        baked.append({"from": conv(el["from"]), "to": conv(el["to"]),
+                      "faces": el["faces"]})
+    return baked
 
 
 def chain_drive_assets():
     name = "compact_chain_drive"
     write_png(ASSETS / "textures/block/chain_link.png", chain_pixel)
-    write_png(ASSETS / "textures/block/chain_cap.png", chain_case)
+    write_png(ASSETS / "textures/block/chain_cap.png", chain_cap)
 
-    # Vanilla/Create pillar convention: axis=x -> x90+y90, axis=z -> x90
-    rots = {"y": {}, "x": {"x": 90, "y": 90}, "z": {"x": 90}}
+    # One baked model per (axis, connection, part); invalid connection == axis
+    # states (never produced by refreshConnections) fall back to the default
+    # connection family so every state still has a model.
+    def default_conn(a):
+        return "z" if a == "x" else "x"
+
     variants = {}
-    for part in ("none", "start", "middle", "end"):
-        model_name = f"{name}_{part}"
-        write_json(ASSETS / f"models/block/{model_name}.json", {
-            "parent": "block/block",
-            "ambientocclusion": False,
-            "textures": {"chain": "compactmoto:block/chain_link",
-                         "plate": "compactmoto:block/chain_cap",
-                         "particle": "compactmoto:block/chain_link"},
-            "elements": chain_drive_elements(part)})
-        for axis, r in rots.items():
-            # Property order matches createBlockStateDefinition:
-            # AXIS (pillar super class) first, then PART.
-            variants[f"axis={axis},part={part}"] = {"model": f"compactmoto:block/{model_name}", **r}
+    for axis in "xyz":
+        for conn in "xyz":
+            family = f"{axis}{conn if conn != axis else default_conn(axis)}"
+            for part in ("none", "start", "middle", "end"):
+                model_name = f"{name}_{family}_{part}"
+                if conn != axis:
+                    write_json(ASSETS / f"models/block/{model_name}.json", {
+                        "parent": "block/block",
+                        "ambientocclusion": False,
+                        "textures": {"chain": "compactmoto:block/chain_link",
+                                     "plate": "compactmoto:block/chain_cap",
+                                     "particle": "compactmoto:block/chain_link"},
+                        "elements": _bake_chain(_chain_base_elements(part), axis, conn)})
+                # Property order matches createBlockStateDefinition:
+                # AXIS (pillar super class), CONNECTION, PART.
+                variants[f"axis={axis},connection={conn},part={part}"] = {
+                    "model": f"compactmoto:block/{model_name}"}
     write_json(ASSETS / f"blockstates/{name}.json", {"variants": variants})
+
+    # A standalone east-west chain over a horizontal axle reads best in GUIs
     write_json(ASSETS / f"models/item/{name}.json", {
-        "parent": f"compactmoto:block/{name}_none",
-        "display": {"gui": {"rotation": [30, 225, 0], "scale": [1.0, 1.0, 1.0]}}})
+        "parent": f"compactmoto:block/{name}_yz_none",
+        "display": {"gui": {"rotation": [30, 225, 0], "scale": [0.9, 0.9, 0.9]}}})
+
+    # The first flat-strip models, superseded by the baked per-orientation set
+    for part in ("none", "start", "middle", "end"):
+        (ASSETS / f"models/block/{name}_{part}.json").unlink(missing_ok=True)
 
     write_json(RES / f"data/compactmoto/recipe/{name}.json", {
         "type": "minecraft:crafting_shaped",

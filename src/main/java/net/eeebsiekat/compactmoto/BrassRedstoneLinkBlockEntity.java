@@ -65,7 +65,7 @@ public class BrassRedstoneLinkBlockEntity extends SmartBlockEntity {
 
     protected void createLink() {
         Pair<ValueBoxTransform, ValueBoxTransform> slots =
-                ValueBoxTransform.Dual.makeSlots(RedstoneLinkFrequencySlot::new);
+                ValueBoxTransform.Dual.makeSlots(BrassLinkFrequencySlot::new);
         link = transmitter ? LinkBehaviour.transmitter(this, slots, this::getSignal)
                 : LinkBehaviour.receiver(this, slots, this::setSignal);
     }
@@ -187,8 +187,54 @@ public class BrassRedstoneLinkBlockEntity extends SmartBlockEntity {
     }
 
     /**
-     * Sits on the centre of the plate, between the two frequency slots — same
-     * orientation logic as RedstoneLinkFrequencySlot.
+     * Direction a player sees as "left" when looking at the link's face, in
+     * world space, scaled by the given number of pixels (negative = right).
+     *
+     * <p>Wall-mounted links are always viewed head-on, so left is one clockwise
+     * turn of the facing (facing south -> the viewer looks north -> west is on
+     * their left). Links lying flat on the floor or hanging from the ceiling
+     * are seen from above or below, where left depends on where the player
+     * stands; those use a fixed west = left convention.
+     */
+    private static Vec3 lateralShift(BlockState state, int pixels) {
+        Direction facing = state.getValue(BrassRedstoneLinkBlock.FACING);
+        Direction left = facing.getAxis()
+                .isVertical() ? Direction.WEST : facing.getClockWise();
+        Vec3 step = switch (left) {
+            case WEST -> new Vec3(-1, 0, 0);
+            case EAST -> new Vec3(1, 0, 0);
+            case NORTH -> new Vec3(0, 0, -1);
+            case SOUTH -> new Vec3(0, 0, 1);
+            default -> new Vec3(0, 0, 0);
+        };
+        return step.scale(pixels / 16f);
+    }
+
+    /**
+     * A frequency slot nudged 2 pixels toward the viewer's left of Create's
+     * default position, so the output strength box has clear space on the
+     * right half of the plate.
+     */
+    private static class BrassLinkFrequencySlot extends RedstoneLinkFrequencySlot {
+
+        public BrassLinkFrequencySlot(boolean first) {
+            super(first);
+        }
+
+        @Override
+        public Vec3 getLocalOffset(LevelAccessor level, BlockPos pos, BlockState state) {
+            Vec3 offset = super.getLocalOffset(level, pos, state);
+            if (offset == null)
+                return null;
+            return offset.add(lateralShift(state, 2));
+        }
+
+    }
+
+    /**
+     * Sits on the plate between the two frequency slots, nudged 2 pixels
+     * toward the viewer's right — same orientation logic as
+     * RedstoneLinkFrequencySlot.
      */
     private static class StrengthValueBoxTransform extends ValueBoxTransform {
 
@@ -199,11 +245,13 @@ public class BrassRedstoneLinkBlockEntity extends SmartBlockEntity {
             if (facing.getAxis()
                     .isHorizontal()) {
                 Vec3 location = VecHelper.voxelSpace(8f, 8f, 3.02f);
-                return rotateHorizontally(state, location);
+                return rotateHorizontally(state, location)
+                        .add(lateralShift(state, -2));
             }
 
             Vec3 location = VecHelper.voxelSpace(8f, 3.02f, 8f);
-            return VecHelper.rotateCentered(location, facing == Direction.DOWN ? 180 : 0, Axis.X);
+            return VecHelper.rotateCentered(location, facing == Direction.DOWN ? 180 : 0, Axis.X)
+                    .add(lateralShift(state, -2));
         }
 
         @Override

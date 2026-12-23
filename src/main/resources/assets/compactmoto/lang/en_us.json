@@ -5,6 +5,9 @@
   "create.compactmoto.goggles.stress": "Stress Output",
   "create.compactmoto.goggles.su": "su",
   "create.compactmoto.goggles.fuel": "Fuel",
+  "create.compactmoto.goggles.engine_header": "Compact Engine:",
+  "create.compactmoto.goggles.burn_time": "Burn time:",
+  "create.gui.goggles.kinetic_stress_capacity": "Kinetic Stress Capacity:",
 
   "itemGroup.compactmoto": "Compact Moto",
 

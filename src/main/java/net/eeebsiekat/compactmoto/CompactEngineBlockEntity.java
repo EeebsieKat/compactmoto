@@ -86,7 +86,7 @@ public class CompactEngineBlockEntity extends GeneratingKineticBlockEntity {
 
     @Override
     public float getGeneratedSpeed() {
-        return convertToDirection(GENERATED_SPEED * throttle,
+        return -convertToDirection(GENERATED_SPEED * throttle,
                 getBlockState().getValue(CompactEngineBlock.FACING));
     }
 
@@ -101,42 +101,56 @@ public class CompactEngineBlockEntity extends GeneratingKineticBlockEntity {
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        super.addToGoggleTooltip(tooltip, isPlayerSneaking);
-
-        CreateLang.translate("gui.goggles.kinetic_stats")
+        // Call super.addToGoggleTooltip(...) if you want Create's base kinetic tooltip lines first,
+        // or omit it if you want only this Generator Stats layout.
+        CreateLang.translate("gui.goggles.generator_stats")
                 .forGoggles(tooltip);
 
-        // Speed
-        CreateLang.translate("compactmoto.goggles.speed")
+        // Kinetic Stress Capacity at current speed
+        CreateLang.translate("gui.goggles.kinetic_stress_capacity")
                 .style(ChatFormatting.GRAY)
                 .forGoggles(tooltip);
-        CreateLang.number(Math.abs(getSpeed()))
-                .translate("compactmoto.goggles.rpm")
+
+        float currentStress = Math.abs(getSpeed()) * calculateAddedStressCapacity();
+        CreateLang.number(currentStress)
+                .text("su")
                 .style(ChatFormatting.AQUA)
+                .space()
+                .add(CreateLang.translate("gui.goggles.at_current_speed").style(ChatFormatting.DARK_GRAY))
                 .forGoggles(tooltip, 1);
 
-        // Stress output at current speed
-        CreateLang.translate("compactmoto.goggles.stress")
-                .style(ChatFormatting.GRAY)
+        // Engine section header
+        CreateLang.translate("compactmoto.goggles.engine_header")
                 .forGoggles(tooltip);
-        CreateLang.number(Math.abs(getSpeed()) * calculateAddedStressCapacity())
-                .translate("compactmoto.goggles.su")
-                .style(ChatFormatting.AQUA)
-                .forGoggles(tooltip, 1);
 
-        // Fuel remaining
+        // Fuel line (optional: track last fuel item if you want "Coal x46", or show a status/item)
         CreateLang.translate("compactmoto.goggles.fuel")
                 .style(ChatFormatting.GRAY)
+                .space()
+                .add(Component.literal(burnTicks > 0 ? "Active" : "Empty")
+                        .withStyle(burnTicks > 0 ? ChatFormatting.GREEN : ChatFormatting.DARK_GRAY))
                 .forGoggles(tooltip);
-        int seconds = burnTicks / 20;
-        CreateLang.builder()
-                .add(Component.literal(String.format("%d:%02d", seconds / 60, seconds % 60))
+
+        // Burn time line
+        CreateLang.translate("compactmoto.goggles.burn_time")
+                .style(ChatFormatting.GRAY)
+                .space()
+                .add(Component.literal(formatBurnTime(burnTicks / 20))
                         .withStyle(ChatFormatting.AQUA))
-                .add(Component.literal(" remaining")
-                        .withStyle(ChatFormatting.DARK_GRAY))
-                .forGoggles(tooltip, 1);
+                .forGoggles(tooltip);
 
         return true;
+    }
+
+    private static String formatBurnTime(int totalSeconds) {
+        int hours = totalSeconds / 3600;
+        int minutes = (totalSeconds % 3600) / 60;
+        int seconds = totalSeconds % 60;
+
+        if (hours > 0) {
+            return String.format("%dh %02dm %02ds", hours, minutes, seconds);
+        }
+        return String.format("%dm %02ds", minutes, seconds);
     }
 
     @Override
