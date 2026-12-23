@@ -4,6 +4,7 @@
     "compactmoto:compact_wheel_small",
     "compactmoto:compact_wheel_medium",
     "compactmoto:compact_wheel_large",
-    "compactmoto:brass_redstone_link"
+    "compactmoto:brass_redstone_link",
+    "compactmoto:compact_chain_drive"
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_nugget"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    }
+  },
+  "pattern": [
+    "I",
+    "A",
+    "I"
+  ],
+  "result": {
+    "count": 4,
+    "id": "compactmoto:compact_chain_drive"
+  }
+}

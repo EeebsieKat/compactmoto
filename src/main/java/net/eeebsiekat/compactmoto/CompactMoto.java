@@ -108,6 +108,21 @@ public class CompactMoto {
                     .of(BrassRedstoneLinkBlockEntity::new, BRASS_REDSTONE_LINK.get())
                     .build(null));
 
+    public static final DeferredBlock<CompactChainDriveBlock> COMPACT_CHAIN_DRIVE =
+            BLOCKS.register("compact_chain_drive", () -> new CompactChainDriveBlock(
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.METAL)
+                            .noOcclusion()
+                            .strength(1.5f, 3.0f)));
+
+    public static final DeferredItem<BlockItem> COMPACT_CHAIN_DRIVE_ITEM =
+            ITEMS.registerSimpleBlockItem(COMPACT_CHAIN_DRIVE);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompactChainDriveBlockEntity>> COMPACT_CHAIN_DRIVE_BE =
+            BLOCK_ENTITIES.register("compact_chain_drive", () -> BlockEntityType.Builder
+                    .of(CompactChainDriveBlockEntity::new, COMPACT_CHAIN_DRIVE.get())
+                    .build(null));
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB =
             TABS.register("compactmoto", () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.compactmoto"))
@@ -118,6 +133,7 @@ public class CompactMoto {
                         output.accept(COMPACT_WHEEL_MEDIUM_ITEM.get());
                         output.accept(COMPACT_WHEEL_LARGE_ITEM.get());
                         output.accept(BRASS_REDSTONE_LINK_ITEM.get());
+                        output.accept(COMPACT_CHAIN_DRIVE_ITEM.get());
                     })
                     .build());
 
