@@ -3,8 +3,12 @@ package net.eeebsiekat.compactmoto;
 import com.simibubi.create.foundation.blockEntity.renderer.SmartBlockEntityRenderer;
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 import dev.ryanhcode.sable.platform.SableEventPlatform;
+import net.eeebsiekat.compactmoto.client.CompactChainDriveRenderer;
+import net.eeebsiekat.compactmoto.client.CompactChainDriveVisual;
 import net.eeebsiekat.compactmoto.client.CompactEngineRenderer;
 import net.eeebsiekat.compactmoto.client.CompactEngineVisual;
+import net.eeebsiekat.compactmoto.client.CompactMotoModels;
+import net.eeebsiekat.compactmoto.client.CompactMotoSpriteShifts;
 import net.eeebsiekat.compactmoto.client.CompactWheelRenderer;
 import net.eeebsiekat.compactmoto.client.CompactWheelVisual;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
@@ -29,6 +33,13 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class CompactMoto {
 
     public static final String MOD_ID = "compactmoto";
+
+    public static final org.slf4j.Logger LOGGER =
+            com.mojang.logging.LogUtils.getLogger();
+
+    public static net.minecraft.resources.ResourceLocation asResource(String path) {
+        return net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+    }
 
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MOD_ID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MOD_ID);
@@ -166,6 +177,14 @@ public class CompactMoto {
 
             // Renders the frequency slot items; scroll value handled by Create's global handlers
             BlockEntityRenderers.register(BRASS_REDSTONE_LINK_BE.get(), SmartBlockEntityRenderer::new);
+
+            // Compact chain drive: CT-style scrolling chain loop with shaft stubs.
+            CompactMotoModels.init();
+            CompactMotoSpriteShifts.init();
+            SimpleBlockEntityVisualizer.builder(COMPACT_CHAIN_DRIVE_BE.get())
+                    .factory(CompactChainDriveVisual::new)
+                    .apply();
+            BlockEntityRenderers.register(COMPACT_CHAIN_DRIVE_BE.get(), CompactChainDriveRenderer::new);
         });
     }
 }

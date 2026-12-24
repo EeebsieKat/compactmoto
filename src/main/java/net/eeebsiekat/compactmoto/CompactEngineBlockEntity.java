@@ -101,8 +101,6 @@ public class CompactEngineBlockEntity extends GeneratingKineticBlockEntity {
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        // Call super.addToGoggleTooltip(...) if you want Create's base kinetic tooltip lines first,
-        // or omit it if you want only this Generator Stats layout.
         CreateLang.translate("gui.goggles.generator_stats")
                 .forGoggles(tooltip);
 
@@ -123,7 +121,6 @@ public class CompactEngineBlockEntity extends GeneratingKineticBlockEntity {
         CreateLang.translate("compactmoto.goggles.engine_header")
                 .forGoggles(tooltip);
 
-        // Fuel line (optional: track last fuel item if you want "Coal x46", or show a status/item)
         CreateLang.translate("compactmoto.goggles.fuel")
                 .style(ChatFormatting.GRAY)
                 .space()

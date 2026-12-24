@@ -1,112 +1,220 @@
 {
   "variants": {
-    "axis=x,connection=x,part=none": {
-      "model": "compactmoto:block/compact_chain_drive_xz_none"
+    "facing=down,connection_side=top,connection_type=none": {
+      "model": "create:block/belt/particle"
     },
-    "axis=x,connection=x,part=start": {
-      "model": "compactmoto:block/compact_chain_drive_xz_start"
+    "facing=down,connection_side=top,connection_type=chain": {
+      "model": "create:block/belt/particle"
     },
-    "axis=x,connection=x,part=middle": {
-      "model": "compactmoto:block/compact_chain_drive_xz_middle"
+    "facing=down,connection_side=top,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
     },
-    "axis=x,connection=x,part=end": {
-      "model": "compactmoto:block/compact_chain_drive_xz_end"
+    "facing=down,connection_side=right,connection_type=none": {
+      "model": "create:block/belt/particle"
     },
-    "axis=x,connection=y,part=none": {
-      "model": "compactmoto:block/compact_chain_drive_xy_none"
+    "facing=down,connection_side=right,connection_type=chain": {
+      "model": "create:block/belt/particle"
     },
-    "axis=x,connection=y,part=start": {
-      "model": "compactmoto:block/compact_chain_drive_xy_start"
+    "facing=down,connection_side=right,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
     },
-    "axis=x,connection=y,part=middle": {
-      "model": "compactmoto:block/compact_chain_drive_xy_middle"
+    "facing=down,connection_side=bottom,connection_type=none": {
+      "model": "create:block/belt/particle"
     },
-    "axis=x,connection=y,part=end": {
-      "model": "compactmoto:block/compact_chain_drive_xy_end"
+    "facing=down,connection_side=bottom,connection_type=chain": {
+      "model": "create:block/belt/particle"
     },
-    "axis=x,connection=z,part=none": {
-      "model": "compactmoto:block/compact_chain_drive_xz_none"
+    "facing=down,connection_side=bottom,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
     },
-    "axis=x,connection=z,part=start": {
-      "model": "compactmoto:block/compact_chain_drive_xz_start"
+    "facing=down,connection_side=left,connection_type=none": {
+      "model": "create:block/belt/particle"
     },
-    "axis=x,connection=z,part=middle": {
-      "model": "compactmoto:block/compact_chain_drive_xz_middle"
+    "facing=down,connection_side=left,connection_type=chain": {
+      "model": "create:block/belt/particle"
     },
-    "axis=x,connection=z,part=end": {
-      "model": "compactmoto:block/compact_chain_drive_xz_end"
+    "facing=down,connection_side=left,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
     },
-    "axis=y,connection=x,part=none": {
-      "model": "compactmoto:block/compact_chain_drive_yx_none"
+    "facing=east,connection_side=top,connection_type=none": {
+      "model": "create:block/belt/particle"
     },
-    "axis=y,connection=x,part=start": {
-      "model": "compactmoto:block/compact_chain_drive_yx_start"
+    "facing=east,connection_side=top,connection_type=chain": {
+      "model": "create:block/belt/particle"
     },
-    "axis=y,connection=x,part=middle": {
-      "model": "compactmoto:block/compact_chain_drive_yx_middle"
+    "facing=east,connection_side=top,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
     },
-    "axis=y,connection=x,part=end": {
-      "model": "compactmoto:block/compact_chain_drive_yx_end"
+    "facing=east,connection_side=right,connection_type=none": {
+      "model": "create:block/belt/particle"
     },
-    "axis=y,connection=y,part=none": {
-      "model": "compactmoto:block/compact_chain_drive_yx_none"
+    "facing=east,connection_side=right,connection_type=chain": {
+      "model": "create:block/belt/particle"
     },
-    "axis=y,connection=y,part=start": {
-      "model": "compactmoto:block/compact_chain_drive_yx_start"
+    "facing=east,connection_side=right,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
     },
-    "axis=y,connection=y,part=middle": {
-      "model": "compactmoto:block/compact_chain_drive_yx_middle"
+    "facing=east,connection_side=bottom,connection_type=none": {
+      "model": "create:block/belt/particle"
     },
-    "axis=y,connection=y,part=end": {
-      "model": "compactmoto:block/compact_chain_drive_yx_end"
+    "facing=east,connection_side=bottom,connection_type=chain": {
+      "model": "create:block/belt/particle"
     },
-    "axis=y,connection=z,part=none": {
-      "model": "compactmoto:block/compact_chain_drive_yz_none"
+    "facing=east,connection_side=bottom,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
     },
-    "axis=y,connection=z,part=start": {
-      "model": "compactmoto:block/compact_chain_drive_yz_start"
+    "facing=east,connection_side=left,connection_type=none": {
+      "model": "create:block/belt/particle"
     },
-    "axis=y,connection=z,part=middle": {
-      "model": "compactmoto:block/compact_chain_drive_yz_middle"
+    "facing=east,connection_side=left,connection_type=chain": {
+      "model": "create:block/belt/particle"
     },
-    "axis=y,connection=z,part=end": {
-      "model": "compactmoto:block/compact_chain_drive_yz_end"
+    "facing=east,connection_side=left,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
     },
-    "axis=z,connection=x,part=none": {
-      "model": "compactmoto:block/compact_chain_drive_zx_none"
+    "facing=north,connection_side=top,connection_type=none": {
+      "model": "create:block/belt/particle"
     },
-    "axis=z,connection=x,part=start": {
-      "model": "compactmoto:block/compact_chain_drive_zx_start"
+    "facing=north,connection_side=top,connection_type=chain": {
+      "model": "create:block/belt/particle"
     },
-    "axis=z,connection=x,part=middle": {
-      "model": "compactmoto:block/compact_chain_drive_zx_middle"
+    "facing=north,connection_side=top,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
     },
-    "axis=z,connection=x,part=end": {
-      "model": "compactmoto:block/compact_chain_drive_zx_end"
+    "facing=north,connection_side=right,connection_type=none": {
+      "model": "create:block/belt/particle"
     },
-    "axis=z,connection=y,part=none": {
-      "model": "compactmoto:block/compact_chain_drive_zy_none"
+    "facing=north,connection_side=right,connection_type=chain": {
+      "model": "create:block/belt/particle"
     },
-    "axis=z,connection=y,part=start": {
-      "model": "compactmoto:block/compact_chain_drive_zy_start"
+    "facing=north,connection_side=right,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
     },
-    "axis=z,connection=y,part=middle": {
-      "model": "compactmoto:block/compact_chain_drive_zy_middle"
+    "facing=north,connection_side=bottom,connection_type=none": {
+      "model": "create:block/belt/particle"
     },
-    "axis=z,connection=y,part=end": {
-      "model": "compactmoto:block/compact_chain_drive_zy_end"
+    "facing=north,connection_side=bottom,connection_type=chain": {
+      "model": "create:block/belt/particle"
     },
-    "axis=z,connection=z,part=none": {
-      "model": "compactmoto:block/compact_chain_drive_zx_none"
+    "facing=north,connection_side=bottom,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
     },
-    "axis=z,connection=z,part=start": {
-      "model": "compactmoto:block/compact_chain_drive_zx_start"
+    "facing=north,connection_side=left,connection_type=none": {
+      "model": "create:block/belt/particle"
     },
-    "axis=z,connection=z,part=middle": {
-      "model": "compactmoto:block/compact_chain_drive_zx_middle"
+    "facing=north,connection_side=left,connection_type=chain": {
+      "model": "create:block/belt/particle"
     },
-    "axis=z,connection=z,part=end": {
-      "model": "compactmoto:block/compact_chain_drive_zx_end"
+    "facing=north,connection_side=left,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=south,connection_side=top,connection_type=none": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=south,connection_side=top,connection_type=chain": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=south,connection_side=top,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=south,connection_side=right,connection_type=none": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=south,connection_side=right,connection_type=chain": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=south,connection_side=right,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=south,connection_side=bottom,connection_type=none": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=south,connection_side=bottom,connection_type=chain": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=south,connection_side=bottom,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=south,connection_side=left,connection_type=none": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=south,connection_side=left,connection_type=chain": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=south,connection_side=left,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=up,connection_side=top,connection_type=none": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=up,connection_side=top,connection_type=chain": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=up,connection_side=top,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=up,connection_side=right,connection_type=none": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=up,connection_side=right,connection_type=chain": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=up,connection_side=right,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=up,connection_side=bottom,connection_type=none": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=up,connection_side=bottom,connection_type=chain": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=up,connection_side=bottom,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=up,connection_side=left,connection_type=none": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=up,connection_side=left,connection_type=chain": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=up,connection_side=left,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=west,connection_side=top,connection_type=none": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=west,connection_side=top,connection_type=chain": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=west,connection_side=top,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=west,connection_side=right,connection_type=none": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=west,connection_side=right,connection_type=chain": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=west,connection_side=right,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=west,connection_side=bottom,connection_type=none": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=west,connection_side=bottom,connection_type=chain": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=west,connection_side=bottom,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=west,connection_side=left,connection_type=none": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=west,connection_side=left,connection_type=chain": {
+      "model": "create:block/belt/particle"
+    },
+    "facing=west,connection_side=left,connection_type=sprocket": {
+      "model": "create:block/belt/particle"
     }
   }
 }
